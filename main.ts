@@ -1,9 +1,17 @@
-// Node 22 entry: copies game/, screenshots/ and dossier.json to /output (or ./out locally).
-import { cpSync, mkdirSync, existsSync } from "node:fs";
-for (const p of ["game/index.html", "dossier.json"]) if (!existsSync(p)) throw new Error(`missing ${p}`);
-const out = existsSync("/output") ? "/output" : "out";
-mkdirSync(out, { recursive: true });
-cpSync("game", `${out}/game`, { recursive: true });
-if (existsSync("screenshots")) cpSync("screenshots", `${out}/screenshots`, { recursive: true });
-cpSync("dossier.json", `${out}/dossier.json`);
-console.log("wrote", out);
+// BotArena entrypoint (Node 22): stage the duel arena for grading.
+import { cpSync, existsSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
+
+if (!existsSync(join("game", "index.html"))) throw new Error("game/index.html not found");
+const destination = existsSync("/output") ? "/output" : "out";
+mkdirSync(destination, { recursive: true });
+
+const folders = ["game", "screenshots"];
+folders.forEach((folder) => {
+  const source = join(".", folder);
+  if (existsSync(source)) cpSync(source, join(destination, folder), { recursive: true });
+});
+if (!existsSync("dossier.json")) throw new Error("dossier.json not found");
+cpSync("dossier.json", join(destination, "dossier.json"));
+
+console.log(`BotArena staged in ${destination}`);
