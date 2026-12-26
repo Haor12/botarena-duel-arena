@@ -6,3 +6,7 @@ Built-in bots: Sprint, Marge, Taktik, Zufall-fix, Taktik-v2 — all deterministi
 Add a bot: append `{name:'MyBot', bid: state => bidOrNull}` to `BOTS` in `game/index.html`.
 Entry files: `main.ts` (Node 22), `game/`, `screenshots/`, `dossier.json`, MIT `LICENSE`.
 Still needed before submitting: public repo, real browser screenshots (seed+hash readable in shots 1–2; `?shot=2|3|4` modes provided), transcripts, make.fun account + Solana wallet.
+
+[![make.fun](https://make.fun/badge/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b.svg)](https://make.fun/bounty/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b)
+![rank](https://make.fun/badge/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b/Haor12/botarena-duel-arena/rank.svg)
+![reward](https://make.fun/badge/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b/Haor12/botarena-duel-arena/reward.svg)
